@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.backline.test</groupId>
+        <artifactId>maven-edge-cases-test</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>module-no-fix</artifactId>
+    <packaging>jar</packaging>
+
+    <name>No-Fix Module</name>
+    <description>Module with a dependency CVE that has no fixed version available</description>
+
+    <dependencies>
+        <!--
+            Use a dependency where we simulate "no fix available" in the Trivy report.
+            The report will have Status: "affected" (not "fixed") with no FixedVersion.
+        -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>2.15.2</version>
+        </dependency>
+    </dependencies>
+
+</project>
